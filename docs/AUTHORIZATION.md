@@ -71,3 +71,11 @@ Source: owner chat reply "okay raise the cap if needed and keep going end to end
 - Outcome: **Replicates** (see `docs/protocols/R6-result.md`). The resume completed L and P (wall 6868 s) and classified; no cap hit.
 - Spend: node `r6-resume-r1` cumulative USD 13.44 per `gman usage` (about USD 6.6 this run); with Modal at most about 11.8, total about 25.2 of the USD 35.00 ceiling. The agent-imposed USD 14.00 stop was not reached. Node stopped (disk parked), not deleted.
 - Deviations: as Addendum 9 (gate on A10G, rest on H100). No retry used.
+
+## Addendum 11 (2026-12-03): R6X cross-device/dtype characterization, zero-spend ceiling
+Source: owner fleet instruction to agent W1-P5B (chat, 2026-12-03): "You have a Tesla T4 (15 GiB, Turing sm_75, NO native bf16). Zero cloud spend: do not use any paid cloud GPU/provider ... compare x86 CPU fp32 vs T4 fp16 vs T4 fp32", and "Models needed are small (<=1.7B) and public on HF."
+- **Ceiling:** USD **0.00** for this work. No paid compute, no provider call, no cloud GPU. The repo total ceiling of Addendum 10 (USD 35.00, about 25.2 spent) is unchanged and none of it is used here.
+- **Provider/node identity:** `devin-t4` = the Devin session VM itself (Intel Xeon Platinum 8259CL, 8 vCPU, 31 GiB RAM; one NVIDIA Tesla T4 15 GiB, driver 580.196.07). The node id and the per-run spend rows (all USD 0) are recorded in `results/r6x/manifest.json`.
+- **Downloads approved by that statement (recorded with SHA-256 before use):** `Qwen/Qwen3-1.7B-Base` from Hugging Face (public; same files as R6, hashes compared with the R6 `hashes.json` digests where recorded); the frozen V54 Gutenberg book list rebuilt with the unchanged `build_corpus_v54.py` exactly as in Addendum 2 (digest must reproduce `59c514f0...`); Python packages torch, transformers, numpy, scipy, spacy==3.8.16, en_core_web_sm==3.8.0 into isolated venvs under `~/.mech-interp-private/r6x/` (0700, outside the repo).
+- **Raw data:** model files, corpus text, per-unit scores and activations stay under `~/.mech-interp-private/r6x/` (0700), deleted within 72 h; only digests and aggregates are committed.
+- Claim ceiling: `LocalDevelopmentUnreviewed` (fleet maximum `CrossAgentReproduction` is not reached by this run; owner self-attested, NOT independent).
